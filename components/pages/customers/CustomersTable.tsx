@@ -10,7 +10,7 @@ export default function CustomersTable() {
         { id: "notes", label: "Notes", icon: <NotepadText size={18} /> },
     ]
     return (
-        <div className='overflow-hidden border rounded-lg'>
+        <div className='overflow-hidden border rounded-lg md:flex hidden'>
             <Table>
                 <TableHeader className='bg-muted sticky top-0 z-10'>
                     <TableRow>

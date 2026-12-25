@@ -1,13 +1,13 @@
 
 import { Button } from '@/components/ui/button'
 import React from 'react'
-import AddCustomersDialog from './AddCustomersDialog'
+import AddCustomers from './AddCustomers'
 
 export default function CustomersAction() {
     return (
         <>
             <div className='flex justify-end'>
-               <AddCustomersDialog/>
+               <AddCustomers/>
             </div>
         </>
     )
