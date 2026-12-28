@@ -21,14 +21,14 @@ export async function POST(req: NextRequest) {
             return ApiResponseHelper.badRequest(parsed.error.issues[0].message);
         }
 
-        const { fullName, mobileNumber, notes } = parsed.data;
+        const { name, mobile_number, notes } = parsed.data;
 
         const { data, error } = await supabase
             .from("customers")
             .insert({
                 owner_id: user.id,
-                name: fullName,
-                mobile_number: mobileNumber,
+                name,
+                mobile_number,
                 notes,
             })
             .select()

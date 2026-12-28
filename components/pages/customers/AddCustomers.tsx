@@ -7,16 +7,17 @@ import { Input } from '@/components/ui/input'
 import { toast } from '@/components/ui/toast';
 import { Customers, CustomersSchema } from '@/lib/schema/customers.schema';
 import { createClient } from '@/utils/supabase/client';
+import { AddCustomersProps } from '@/utils/types/customers';
 import { SubmitEvent, useState } from 'react'
 
-export default function AddCustomers() {
+export default function AddCustomers({ setCustomersList }: AddCustomersProps) {
     const [isLoading, setIsLoading] = useState(false);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [drawerOpen, setDrawerOpen] = useState(false);
 
     const fieldItems = [
-        { id: "full-name", name: "fullName", type: "text", label: "Full name", placeholder: "Juan Dela Cruz" },
-        { id: "mobile-number", name: "mobileNumber", type: "tel", label: "Phone", placeholder: "+63-9957-***-***" },
+        { id: "full-name", name: "name", type: "text", label: "Full name", placeholder: "Juan Dela Cruz" },
+        { id: "mobile-number", name: "mobile_number", type: "tel", label: "Phone", placeholder: "+63-9957-***-***" },
         { id: "notes", name: "notes", type: "text", label: "Notes", placeholder: "Ilang araw na to di nagbabayad ng utang eh" },
     ];
 
@@ -51,14 +52,21 @@ export default function AddCustomers() {
 
         setIsLoading(true);
         try {
-            await toast.promise(saveCustomer(formData), {
+            const result = await toast.promise(saveCustomer(formData), {
                 loading: "Adding Customer...",
                 success: "Customer added",
                 error: (err) => err instanceof Error ? err.message : "Network error. Check your connection."
             });
 
+            const created = result?.data ?? result;
+
+            if (created) {
+                setCustomersList((prev) => [created, ...prev]);
+            }
+            
             form.reset();
             setDialogOpen(false);
+            setDrawerOpen(false);
         } catch (error) {
             console.error("Failed to submit form: ", error);
         } finally {

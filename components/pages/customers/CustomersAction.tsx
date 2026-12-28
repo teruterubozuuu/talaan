@@ -1,13 +1,15 @@
 
 import { Button } from '@/components/ui/button'
-import React from 'react'
+import React, { Dispatch, SetStateAction } from 'react'
 import AddCustomers from './AddCustomers'
+import { Customers } from '@/lib/schema/customers.schema'
+import { AddCustomersProps } from '@/utils/types/customers'
 
-export default function CustomersAction() {
+export default function CustomersAction({setCustomersList}: AddCustomersProps) {
     return (
         <>
             <div className='flex justify-end'>
-               <AddCustomers/>
+               <AddCustomers setCustomersList={setCustomersList}/>
             </div>
         </>
     )

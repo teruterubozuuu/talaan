@@ -1,18 +1,24 @@
-import CustomersAction from '@/components/pages/customers/CustomersAction'
-import CustomersTable from '@/components/pages/customers/CustomersTable'
-import { Button } from '@/components/ui/button'
+import CustomersPage from '@/components/pages/customers/CustomersPage';
+import { getAuthUser } from '@/lib/user-auth'
+import { redirect } from 'next/navigation'
 
-export default function Customers() {
-    return (
-        <div className='flex flex-col gap-4'>
-            <header>
-                <h1 className='font-bold text-xl'>Customers</h1>
-                <p className='text-sm text-muted-foreground'>View balances, add customers, and open a customer to record utang or payments</p>
-            </header>
-            
-            <CustomersAction/>
+export default async function Customers() {
 
-            <CustomersTable/>
-        </div>
-    )
+    const {supabase, user} = await getAuthUser();
+
+    if (!user) {
+        redirect("/login");
+    }
+
+    const {data: customersData, error: customerError} = await supabase
+    .from("customers")
+    .select("id, balance, name, mobile_number, notes")
+    .eq("owner_id", user.id);
+
+    if (customerError) {
+        console.error("Failed to load customers:", customerError);
+        throw new Error("Could not load customers");
+    }
+
+    return <CustomersPage customers={customersData}/>
 }
