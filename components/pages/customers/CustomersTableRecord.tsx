@@ -1,11 +1,20 @@
 "use client";
-import React, { useState } from 'react'
+import React, { Dispatch, SetStateAction} from 'react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { CircleChevronsUp,CreditCard, NotepadText, Phone, SquarePen, TextAlignJustify, TrashIcon } from 'lucide-react'
+import { CircleChevronsUp,CreditCard, NotepadText, Phone, TextAlignJustify } from 'lucide-react'
 import { CustomerRow } from '@/lib/schema/customers.schema'
-import { Button } from '@/components/ui/button';
+import EditCustomer from './EditCustomer';
+import DeleteCustomer from './DeleteCustomer';
 
-export default function CustomersTable({ customersList }: { customersList: CustomerRow[] }) {
+
+type CustomersTableRecordProps = {
+    mode: string;
+    customersList: CustomerRow[];
+    setCustomersList: Dispatch<SetStateAction<CustomerRow[]>>;
+}
+
+export default function CustomersTableRecord({ customersList, setCustomersList }: CustomersTableRecordProps) {
+    const mode = "table";
     const tableHead = [
         { id: "name", label: "Full name", icon: <TextAlignJustify size={18} /> },
         { id: "balance", label: "Balance", icon: <CreditCard size={18} /> },
@@ -33,8 +42,12 @@ export default function CustomersTable({ customersList }: { customersList: Custo
                             <TableCell>{customer.mobile_number}</TableCell>
                             <TableCell>{customer.notes}</TableCell>
                             <TableCell className='flex gap-3 items-center'>
-                                <Button variant="outline" className="cursor-pointer"><SquarePen/></Button>
-                                <Button variant="outline" className="cursor-pointer"><TrashIcon/></Button>
+                                <EditCustomer mode={mode} customersList={customersList} setCustomersList={setCustomersList} customerId={customer.id}/>
+                                <DeleteCustomer 
+                                    mode={mode}
+                                    setCustomersList={setCustomersList}  
+                                    customerId={customer.id}
+                                />
                             </TableCell>
                         </TableRow>
                     ))

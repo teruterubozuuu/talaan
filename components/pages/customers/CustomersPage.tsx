@@ -1,9 +1,11 @@
 "use client";
 import CustomersAction from '@/components/pages/customers/CustomersAction'
-import CustomersTable from '@/components/pages/customers/CustomersTable'
+import CustomersTableRecord from '@/components/pages/customers/CustomersTableRecord'
 import { Button } from '@/components/ui/button'
 import { CustomerRow } from '@/lib/schema/customers.schema';
 import { useState } from 'react';
+import CustomersCardRecord from './CustomersCardRecord';
+
 
 export default function CustomersPage({customers}:{customers: CustomerRow[]}) {
       const [customersList, setCustomersList] = useState<CustomerRow[]>(customers);
@@ -16,8 +18,10 @@ export default function CustomersPage({customers}:{customers: CustomerRow[]}) {
             </header>
             
             <CustomersAction setCustomersList={setCustomersList}/>
+            
+            <CustomersTableRecord customersList={customersList} setCustomersList={setCustomersList}/>
 
-            <CustomersTable customersList={customersList}/>
+            <CustomersCardRecord customersList={customersList} setCustomersList={setCustomersList}/>
         </div>
   )
 }

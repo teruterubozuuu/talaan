@@ -11,7 +11,6 @@ export const CustomersSchema = z.object({
 // For fetching customers from database + id and balance
 export const CustomerRowSchema = CustomersSchema.extend({
     id: z.string(),
-    balance: z.number(),
 });
 
 export type CustomerRow = z.infer<typeof CustomerRowSchema>;
