@@ -8,7 +8,6 @@ import DeleteCustomer from './DeleteCustomer';
 
 
 type CustomersTableRecordProps = {
-    mode: string;
     customersList: CustomerRow[];
     setCustomersList: Dispatch<SetStateAction<CustomerRow[]>>;
 }
